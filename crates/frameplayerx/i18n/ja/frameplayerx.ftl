@@ -1547,3 +1547,17 @@ window-chip-desc = SteamVR と FramePlayerX を動かすチップです。
 window-start = 起動
 window-devices = キーボードとマウス（PCで FramePlayerX のウィンドウが手前にある間）
 window-gamepad = Xbox ゲームパッド
+
+## OneDrive source setup
+
+source-kind-onedrive-desc = Microsoft OneDrive：スマートフォンまたはパソコンでコードを入力してサインインします。ここでパスワードは入力しません
+# Short: the Microsoft account the source signs in to.
+onedrive-sign-in = Microsoft アカウント
+onedrive-sign-in-desc = コードを取得し、スマートフォンまたはパソコンで表示されたアドレスに入力して、Microsoft にサインインしてください。
+onedrive-waiting = スマートフォンまたはパソコンでこのアドレスを開き、コードを入力してサインインしてください：
+onedrive-expired = このコードは期限切れです。別のコードを取得して、もう一度お試しください。
+onedrive-signed-in = { $account } としてサインイン済み
+# Short: the ID of the Azure app registration the headset signs in as.
+onedrive-client-id = アプリケーション (クライアント) ID
+onedrive-client-id-desc = このビルドには専用の OneDrive アプリがありません。Azure のアプリ登録のアプリケーション (クライアント) ID を入力してください。作成方法はユーザーガイドにあります。
+onedrive-sign-in-required = 保存する前に Microsoft アカウントにサインインしてください。

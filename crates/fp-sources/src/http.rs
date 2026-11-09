@@ -1949,6 +1949,168 @@ impl std::fmt::Debug for HttpFile {
     }
 }
 
+/// Gives a new address for a file whose download links expire.
+pub type Renew = Arc<dyn Fn() -> Result<String> + Send + Sync>;
+
+impl HttpFile {
+    /// Opens `url` like [`HttpFile::open`], for a link that expires (a cloud
+    /// drive's download link): once it is `max_age` old, or the server turns
+    /// it away (401, 403, 404, 410), `renew` gives a new one and the read is
+    /// asked again there. A server without ranges reads as [`HttpFile::open`]
+    /// does, from the one link.
+    pub fn open_renewing(
+        client: &HttpClient,
+        url: &str,
+        renew: Renew,
+        max_age: Duration,
+    ) -> Result<Arc<dyn ByteSource>> {
+        let bs = client.block();
+        let (fetcher, first) = probe(client, url, bs)?;
+        let whole = whole_start(&fetcher, &first, bs);
+        if !fetcher.ranges {
+            let src = CachedSource::new(fetcher, &client.opts.cache);
+            if whole {
+                src.seed(0, first);
+            }
+            return Ok(Arc::new(HttpFile { src }));
+        }
+        let fetcher = RenewingFetcher {
+            client: client.clone(),
+            size: fetcher.size,
+            current: Mutex::new((Arc::new(fetcher), Instant::now())),
+            renew,
+            max_age,
+        };
+        let src = CachedSource::new(fetcher, &client.opts.cache);
+        if whole {
+            src.seed(0, first);
+        }
+        Ok(Arc::new(RenewingFile { src }))
+    }
+}
+
+/// The fetcher for a link that honours ranges.
+fn ranged(client: &HttpClient, url: String, size: Option<u64>) -> HttpFetcher {
+    HttpFetcher {
+        client: client.clone(),
+        url,
+        size,
+        ranges: true,
+        stream: Mutex::new(None),
+    }
+}
+
+/// Range fetcher behind [`HttpFile::open_renewing`].
+struct RenewingFetcher {
+    client: HttpClient,
+    size: Option<u64>,
+    /// The link read from, and when it was got.
+    current: Mutex<(Arc<HttpFetcher>, Instant)>,
+    renew: Renew,
+    max_age: Duration,
+}
+
+impl RenewingFetcher {
+    /// The link to read from: a new one first once it is old. A link that
+    /// can't be renewed then is read until the server turns it away.
+    fn current(&self) -> Arc<HttpFetcher> {
+        let (fetcher, at) = lock(&self.current).clone();
+        if at.elapsed() < self.max_age {
+            return fetcher;
+        }
+        self.renewed(&fetcher).unwrap_or_else(|e| {
+            log::debug!("{}: renewing its link: {e}", fetcher.display());
+            let mut current = lock(&self.current);
+            if Arc::ptr_eq(&current.0, &fetcher) {
+                current.1 = Instant::now();
+            }
+            fetcher
+        })
+    }
+
+    /// A new link in place of `stale`, unless another read already got one.
+    fn renewed(&self, stale: &Arc<HttpFetcher>) -> io::Result<Arc<HttpFetcher>> {
+        let mut current = lock(&self.current);
+        if !Arc::ptr_eq(&current.0, stale) {
+            return Ok(current.0.clone());
+        }
+        let url = (self.renew)()?;
+        let fetcher = Arc::new(ranged(&self.client, url, self.size));
+        log::debug!("{}: download link renewed", fetcher.display());
+        *current = (fetcher.clone(), Instant::now());
+        Ok(fetcher)
+    }
+
+    /// Runs `op` on the current link, and once more on a new one when the
+    /// server turned that away.
+    fn with<T>(&self, op: impl Fn(&HttpFetcher) -> Result<T>) -> io::Result<T> {
+        let fetcher = self.current();
+        match op(&fetcher) {
+            Err(Error::Auth(_) | Error::NotFound(_)) => {
+                let renewed = self.renewed(&fetcher)?;
+                Ok(op(&renewed)?)
+            }
+            r => Ok(r?),
+        }
+    }
+}
+
+impl RangeFetch for RenewingFetcher {
+    fn fetch(&self, offset: u64, len: usize) -> io::Result<Vec<u8>> {
+        if len == 0 {
+            return Ok(Vec::new());
+        }
+        self.with(|f| f.fetch_range(offset, len))
+    }
+
+    fn size(&self) -> Option<u64> {
+        self.size
+    }
+
+    fn describe(&self) -> String {
+        lock(&self.current).0.display()
+    }
+
+    fn long_ranges(&self) -> bool {
+        self.size.is_some()
+    }
+
+    fn open_range(&self, offset: u64, len: u64) -> io::Result<RangeBody> {
+        self.with(|f| f.open_long_range(offset, len))
+    }
+}
+
+/// A file read like [`HttpFile`] from links that expire.
+struct RenewingFile {
+    src: CachedSource<RenewingFetcher>,
+}
+
+impl ByteSource for RenewingFile {
+    fn remote(&self) -> bool {
+        true
+    }
+
+    fn efficient_random_access(&self) -> bool {
+        true
+    }
+
+    fn net(&self) -> Option<Arc<fp_core::NetCounters>> {
+        self.src.net()
+    }
+
+    fn size(&self) -> Option<u64> {
+        self.src.size()
+    }
+
+    fn read_at(&self, offset: u64, buf: &mut [u8]) -> io::Result<usize> {
+        self.src.read_at(offset, buf)
+    }
+
+    fn describe(&self) -> String {
+        self.src.describe()
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -1638,3 +1638,17 @@ window-chip-desc = SteamVR y FramePlayerX se ejecutarán en el que elijas.
 window-start = Iniciar
 window-devices = Teclado y ratón, mientras la ventana de FramePlayerX esté delante en tu PC
 window-gamepad = Gamepad de Xbox
+
+## OneDrive source setup
+
+source-kind-onedrive-desc = Tu OneDrive de Microsoft: inicia sesión con un código en tu teléfono u ordenador, sin escribir aquí ninguna contraseña
+# Short: the Microsoft account the source signs in to.
+onedrive-sign-in = Cuenta de Microsoft
+onedrive-sign-in-desc = Obtén un código, introdúcelo en tu teléfono u ordenador en la dirección indicada e inicia sesión en Microsoft.
+onedrive-waiting = En tu teléfono u ordenador, visita esta dirección, introduce el código e inicia sesión:
+onedrive-expired = Este código ha caducado. Obtén otro código e inténtalo de nuevo.
+onedrive-signed-in = Sesión iniciada como { $account }
+# Short: the ID of the Azure app registration the headset signs in as.
+onedrive-client-id = ID de aplicación (cliente)
+onedrive-client-id-desc = Esta versión no tiene una aplicación de OneDrive propia: introduce el ID de aplicación (cliente) de tu registro de aplicación de Azure. La guía de usuario explica cómo crear uno.
+onedrive-sign-in-required = Inicia sesión en tu cuenta de Microsoft antes de guardar.

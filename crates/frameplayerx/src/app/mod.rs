@@ -7,6 +7,7 @@ mod diagnostics;
 mod downloads;
 mod frame;
 mod input;
+mod onedrive;
 mod plex;
 mod remote;
 mod seek_preview;

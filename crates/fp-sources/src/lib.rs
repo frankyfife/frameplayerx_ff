@@ -19,6 +19,7 @@
 //! | NFSv3 | [`nfs`] | `nfs://host/export/path` |
 //! | Jellyfin / Emby | [`mediabrowser`] | `mb:<url>#<kind>=<id>` |
 //! | Plex | [`plex`] | `plex://source/<source>/<machine>/<kind>/<id>` |
+//! | OneDrive | [`onedrive`] | `source://source/<source>/onedrive/<item id>` |
 //!
 //! Sources are built from a serializable [`SourceConfig`] with [`build`];
 //! [`save_configs`] / [`load_configs`] persist them (credentials included)
@@ -41,6 +42,7 @@ pub mod location;
 pub mod media_identity;
 pub mod mediabrowser;
 pub mod nfs;
+pub mod onedrive;
 pub mod opensubtitles;
 pub mod plex;
 pub mod sftp;
@@ -67,8 +69,8 @@ pub use catalog::{
 };
 pub use config::{
     CardRef, Credentials, DlnaConfig, FeedConfig, HttpConfig, LibraryConfig, LocalConfig,
-    MediaBrowserConfig, NfsConfig, PlexConfig, SftpConfig, SmbConfig, SourceConfig, SourceKind,
-    default_config_path, load_configs, save_configs,
+    MediaBrowserConfig, NfsConfig, OneDriveConfig, PlexConfig, SftpConfig, SmbConfig, SourceConfig,
+    SourceKind, default_config_path, load_configs, save_configs,
 };
 pub use dlna::{DlnaDevice, DlnaSource, SsdpResponse, discover};
 pub use error::{Error, Result};
@@ -83,6 +85,7 @@ pub use mediabrowser::{
     MediaBrowserSource, QuickConnectState, quick_connect_initiate_url, quick_connect_poll_url,
 };
 pub use nfs::NfsSource;
+pub use onedrive::OneDriveSource;
 pub use sftp::SftpSource;
 pub use sidecar::{ScriptFile, Sidecars, SubtitleFile, match_sidecars};
 pub use smb::SmbSource;
@@ -403,6 +406,7 @@ pub fn build(config: &SourceConfig) -> Result<Box<dyn Source>> {
         SourceConfig::Nfs(c) => Box::new(NfsSource::new(c)?),
         SourceConfig::MediaBrowser(c) => Box::new(MediaBrowserSource::new(c)?),
         SourceConfig::Plex(c) => Box::new(plex::PlexSource::new(c)?),
+        SourceConfig::OneDrive(c) => Box::new(OneDriveSource::new(c)?),
     })
 }
 

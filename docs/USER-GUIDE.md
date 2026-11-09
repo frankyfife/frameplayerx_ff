@@ -286,6 +286,8 @@ then open it from Home.
 | [SFTP servers](#sftp-servers) | Any computer you can sign in to with SSH | On the headset |
 | [WebDAV servers](#webdav-servers) | Nextcloud, NAS and other WebDAV servers | On the headset |
 | [Web folders](#web-folders) | A web server's folder listing | On the headset |
+| [OneDrive](#onedrive) | Your Microsoft OneDrive, signed in with a code on your phone or computer | On the headset |
+| [iCloud Drive](#icloud-drive) | Through a PC or NAS running rclone, as a WebDAV source | On the headset |
 | [DLNA servers](#dlna-servers) | Serviio, and Plex, Jellyfin or Emby with DLNA on | On the headset |
 | [Jellyfin and Emby](#jellyfin-and-emby) | Jellyfin and Emby media servers | On the server |
 | [Plex](#plex) | Plex Media Server | On the server |
@@ -445,6 +447,60 @@ The page a web server shows for a folder of files, browsed like
 
 - **Add it:** Sources › Add source › **HTTP**, with the folder's address, such
   as `http://192.168.1.10:8080/videos/`.
+
+### OneDrive
+
+Under **Sources › Add source › OneDrive**, press **Get pairing code**, then
+visit [microsoft.com/devicelogin](https://microsoft.com/devicelogin) on your
+phone or computer, enter the code shown in FramePlayerX and sign in to your
+Microsoft account. The headset waits for that, shows who signed in, and
+**Save** adds the source. Nothing you type in the headset is a password: it
+only ever sees the code and the tokens Microsoft gives it, which only read
+your files and renew themselves. They are kept with your other sources'
+logins (readable only by you); if Microsoft stops accepting them (a changed
+password, access taken back under account.microsoft.com), edit the source
+and sign in again.
+
+Folders list as they do in OneDrive. Videos stream straight from Microsoft's
+servers with the same read-ahead buffer as every network source; the links
+Microsoft gives for a file last about an hour, so a long video quietly gets
+a new one while it plays. **Parallel downloads** often helps OneDrive.
+Subtitles and haptic scripts next to a video are found as in any folder.
+
+The sign-in goes through an app registered with Microsoft. A build made
+without one asks for its **App (client) ID**. To make one, free, with any
+Microsoft account:
+
+1. Open [portal.azure.com](https://portal.azure.com) › **App registrations**
+   › **New registration**. Any name; under **Supported account types**
+   choose **Personal Microsoft accounts only**; no redirect URI. Register.
+2. On the app's **Authentication** page, set **Allow public client flows**
+   to **Yes** and save.
+3. On **API permissions**, **Add a permission** › **Microsoft Graph** ›
+   **Delegated permissions**: tick **Files.Read** and **offline_access**.
+4. Copy the **Application (client) ID** from **Overview** into
+   FramePlayerX's field (once per source), or build it in with
+   `FRAMEPLAYERX_ONEDRIVE_CLIENT_ID=<id>` set when compiling, so the field
+   goes away.
+
+Work or school accounts need an app registered for them (**Accounts in any
+organizational directory and personal Microsoft accounts**) and the source's
+`tenant` set to `common` in `sources.json`; their admin may have to allow it.
+
+### iCloud Drive
+
+Apple has no way for other apps to read iCloud Drive, so the headset can't
+sign in to it itself. [rclone](https://rclone.org) can, on a PC, Mac or NAS
+that stays on: set up its [iCloud Drive remote](https://rclone.org/iclouddrive/)
+(**Advanced Data Protection** has to be off for it), then serve it as WebDAV:
+
+```bash
+rclone serve webdav icloud: --addr :8080 --user frame --pass <a password> --vfs-cache-mode full
+```
+
+Add it under **Sources › Add source › WebDAV** as `http://<that machine>:8080/`
+with that user and password. The same works for Google Drive, Dropbox and
+other clouds rclone knows.
 
 ### DLNA servers
 

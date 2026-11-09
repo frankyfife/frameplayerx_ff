@@ -1541,3 +1541,17 @@ window-chip-desc = SteamVR 和 FramePlayerX 會在所選的顯示晶片上執行
 window-start = 啟動
 window-devices = 鍵盤與滑鼠（FramePlayerX 視窗在電腦上位於最上層時）
 window-gamepad = Xbox 手把
+
+## OneDrive source setup
+
+source-kind-onedrive-desc = 你的 Microsoft OneDrive：在手機或電腦上以代碼登入，不必在這裡輸入密碼
+# Short: the Microsoft account the source signs in to.
+onedrive-sign-in = Microsoft 帳戶
+onedrive-sign-in-desc = 取得代碼，然後在手機或電腦上前往顯示的網址輸入代碼並登入 Microsoft。
+onedrive-waiting = 請在手機或電腦上前往此網址，輸入代碼並登入：
+onedrive-expired = 此代碼已過期。請取得新的代碼再試一次。
+onedrive-signed-in = 已登入為 { $account }
+# Short: the ID of the Azure app registration the headset signs in as.
+onedrive-client-id = 應用程式（用戶端）識別碼
+onedrive-client-id-desc = 此版本沒有內建的 OneDrive 應用程式：請輸入你的 Azure 應用程式註冊的應用程式（用戶端）識別碼。使用指南說明了如何建立。
+onedrive-sign-in-required = 請先登入 Microsoft 帳戶再儲存。

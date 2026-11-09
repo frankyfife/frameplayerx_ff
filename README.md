@@ -29,7 +29,7 @@ A VR video player for the Valve Steam Frame. It plays flat, 180°, 360° and fis
 - **Performance**: 8K 60 fps video, including 10-bit, at full frame rate with the display at 120 Hz, eye-tracked foveated rendering and the CPU almost idle
 - **HDR**: HDR10, HLG and Dolby Vision, tone mapped for the Frame's display
 - **Virtual cinemas**: a classic cinema, a luxury one with recliners, a den high over Manhattan and an open-air cinema under the stars, with lights that dim when the film starts
-- **Your videos**: play from the headset, a microSD card, a USB drive, a network share, Jellyfin, Emby, Plex, or any server with a DeoVR feed or HereSphere API, cast from phone and PC apps that support DLNA, or download videos to watch offline
+- **Your videos**: play from the headset, a microSD card, a USB drive, a network share, OneDrive, Jellyfin, Emby, Plex, or any server with a DeoVR feed or HereSphere API, cast from phone and PC apps that support DLNA, or download videos to watch offline
 - **Watch history, Up next and playlists**: resume where you left off, skip intros and credits, continue to a series' next episode, and queue videos from any source
 - **Sound**: virtual surround sound for 5.1 and 7.1 videos, clearer dialogue and quieter loud scenes
 - **Subtitles**: SRT, ASS, WebVTT, Blu-ray, DVD and more, built into the video, from a separate file or from OpenSubtitles, with a size, position and timing you can change
@@ -50,7 +50,7 @@ Every feature, in more detail, is on the website's [Features page](https://frame
 |---|---|
 | Valve Steam Frame | Developer Mode only to install with Frame Control or a PC |
 | A PC (Windows, macOS or Linux) | Optional: to install from a PC, or to run the [PC version](docs/USER-GUIDE.md#on-a-pc) with Windows or Linux and SteamVR |
-| Media server | Optional: Jellyfin, Emby or Plex, a DeoVR feed or HereSphere API, a NAS share, an SFTP server, WebDAV or DLNA |
+| Media server | Optional: Jellyfin, Emby or Plex, a DeoVR feed or HereSphere API, a NAS share, an SFTP server, OneDrive, WebDAV or DLNA |
 
 ---
 
