@@ -523,6 +523,10 @@ jobs:
 
   # The installers come from the cache whether or not this run built them.
   release:
+    # This fork's releases are signed on its maintainer's PC (the key stays
+    # there) from what the jobs above built; set the repository variable
+    # RELEASE_IN_CI to true, with the FP_RELEASE_KEY secret, to release from
+    # here instead.
     if: >-
       !cancelled()
       && needs.version.outputs.is_release == 'true'
@@ -530,6 +534,7 @@ jobs:
       && needs.installer-cache.result == 'success'
       && needs.installer.result != 'failure'
       && needs.installer-save.result != 'failure'
+      && vars.RELEASE_IN_CI == 'true'
     needs: [version, check, installer-cache, installer, installer-save]
     runs-on: ubuntu-24.04
     # One at a time, so two runs can't publish the same version.

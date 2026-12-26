@@ -13,7 +13,7 @@ the PC: a Steam Frame through Steam Link.
 3. Connect the headset with Steam Link, if it isn't yet.
 
 Or let the installer do it, which also adds the player to your app menu:
-  curl -fsSL https://frameplayerx.org.uk/install.sh | bash
+  curl -fsSL https://raw.githubusercontent.com/frankyfife/frameplayerx_ff/main/tools/frame-desktop-install/install.sh | bash
 
 A small window opens on the PC. While it is in front, the PC's keyboard and
 mouse control the player in the headset. Closing it closes the player.
@@ -48,4 +48,4 @@ Your data
 Videos on the PC are under On this device. Haptic scripts (.funscript) are
 found next to a video or in ~/.local/share/frameplayerx/Interactive.
 
-User guide: https://frameplayerx.org.uk/guide
+User guide: https://github.com/frankyfife/frameplayerx_ff/blob/main/docs/USER-GUIDE.md

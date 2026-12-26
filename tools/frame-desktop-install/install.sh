@@ -3,16 +3,16 @@
 # the PC version on a Linux PC. The website serves this file, so installing is
 # one command:
 #
-#   curl -fsSL https://frameplayerx.org.uk/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/frankyfife/frameplayerx_ff/main/tools/frame-desktop-install/install.sh | bash
 #
 # It runs the latest release's frameplayerx-desktop-install.py, which takes
 # any options:
 #
-#   curl -fsSL https://frameplayerx.org.uk/install.sh | bash -s -- --beta
-#   curl -fsSL https://frameplayerx.org.uk/install.sh | bash -s -- --remove
+#   curl -fsSL https://raw.githubusercontent.com/frankyfife/frameplayerx_ff/main/tools/frame-desktop-install/install.sh | bash -s -- --beta
+#   curl -fsSL https://raw.githubusercontent.com/frankyfife/frameplayerx_ff/main/tools/frame-desktop-install/install.sh | bash -s -- --remove
 set -euo pipefail
 
-INSTALLER=https://github.com/remotesojourner/frameplayerx/releases/latest/download/frameplayerx-desktop-install.py
+INSTALLER=https://github.com/frankyfife/frameplayerx_ff/releases/latest/download/frameplayerx-desktop-install.py
 
 # A function called on the last line, so a download that breaks off runs nothing.
 main() {

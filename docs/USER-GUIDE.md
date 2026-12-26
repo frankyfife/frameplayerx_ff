@@ -45,7 +45,7 @@ this device**; for others, [add a source](#sources).
 1. In Desktop Mode, open this page in the headset's browser and press the
    button to download the installer:
 
-   <a href="https://github.com/remotesojourner/frameplayerx/releases/latest/download/Install-FramePlayerX.desktop"><img src="../assets/install-button.svg" alt="Install in Desktop Mode" width="240" /></a>
+   <a href="https://github.com/frankyfife/frameplayerx_ff/releases/latest/download/Install-FramePlayerX.desktop"><img src="../assets/install-button.svg" alt="Install in Desktop Mode" width="240" /></a>
 
 2. Open `Install-FramePlayerX.desktop` from your Downloads folder, and
    confirm that you trust it.
@@ -62,13 +62,13 @@ same file again.
 Paste) and press Enter:
 
 ```
-curl -fsSL https://frameplayerx.org.uk/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/frankyfife/frameplayerx_ff/main/tools/frame-desktop-install/install.sh | bash
 ```
 
 For the newest release, betas included, paste this instead:
 
 ```
-curl -fsSL https://frameplayerx.org.uk/install.sh | bash -s -- --beta
+curl -fsSL https://raw.githubusercontent.com/frankyfife/frameplayerx_ff/main/tools/frame-desktop-install/install.sh | bash -s -- --beta
 ```
 
 ### With Frame Control
@@ -77,14 +77,11 @@ curl -fsSL https://frameplayerx.org.uk/install.sh | bash -s -- --beta
 PC. The headset needs **Developer Mode** on (Steam Settings › System ›
 Developer Mode) and to be paired with your PC once, in Frame Control.
 
-With Frame Control running, press this button in your PC's browser:
-
-<a href="https://frameplayerx.org.uk/frame-control"><img src="../assets/frame-control-button.svg" alt="Install with Frame Control" width="240" /></a>
-
-If nothing opens, paste this into the browser's address bar:
+With Frame Control running, paste this into the address bar of your PC's
+browser:
 
 ```
-frame-control://install?manifest=https%3A%2F%2Fgithub.com%2Fremotesojourner%2Fframeplayerx%2Freleases%2Flatest%2Fdownload%2Fframeplayerx.json
+frame-control://install?manifest=https%3A%2F%2Fgithub.com%2Ffrankyfife%2Fframeplayerx_ff%2Freleases%2Flatest%2Fdownload%2Fframeplayerx.json
 ```
 
 Frame Control installs the latest release into `~/devkit-game/FramePlayerX`,
@@ -95,7 +92,7 @@ adds it to your Steam library and lists it under its **Sideloaded titles**.
 1. Turn on **Developer Mode** on the headset (Steam Settings › System ›
    Developer Mode).
 2. Download `frameplayerx-install` for your PC from the
-   [latest release](https://github.com/remotesojourner/frameplayerx/releases/latest).
+   [latest release](https://github.com/frankyfife/frameplayerx_ff/releases/latest).
 3. On the headset, open Steam Settings › Developer › Pair new host and keep it
    showing.
 4. In a terminal on your PC, pair once with the headset's IP address, then
@@ -128,7 +125,7 @@ Copy the release's zip to the headset, unzip it into your home folder, and add
 ### Windows PC
 
 1. Download
-   [`FramePlayerX-Setup.exe`](https://github.com/remotesojourner/frameplayerx/releases/latest/download/FramePlayerX-Setup.exe)
+   [`FramePlayerX-Setup.exe`](https://github.com/frankyfife/frameplayerx_ff/releases/latest/download/FramePlayerX-Setup.exe)
    and run it. If Windows says that it protected your PC, press **More info**,
    then **Run anyway**.
 2. Start FramePlayerX from the Start menu, and connect the headset to the PC with
@@ -144,7 +141,7 @@ connected. [On a PC](#on-a-pc) has the rest.
    `.local/opt`, and adds it to the app menu:
 
    ```
-   curl -fsSL https://frameplayerx.org.uk/install.sh | bash
+   curl -fsSL https://raw.githubusercontent.com/frankyfife/frameplayerx_ff/main/tools/frame-desktop-install/install.sh | bash
    ```
 
 3. Start FramePlayerX from the app menu, and connect the headset to the PC with
@@ -156,7 +153,7 @@ connected. [On a PC](#on-a-pc) has the rest.
 ### PC without installing
 
 Download the `-windows.zip` or `-linux.zip` file from the
-[latest release](https://github.com/remotesojourner/frameplayerx/releases/latest)
+[latest release](https://github.com/frankyfife/frameplayerx_ff/releases/latest)
 and unzip it. Put the `frameplayerx` folder where it can stay, but not in Program
 Files, where the app can't update itself, nor in `%LOCALAPPDATA%` or
 `~/.local/share`, which have a `frameplayerx` folder for your library.
@@ -208,7 +205,7 @@ left off. Your own videos are never touched.
 1. In Desktop Mode, open this page in the headset's browser and press the
    button to download the uninstaller:
 
-   <a href="https://github.com/remotesojourner/frameplayerx/releases/latest/download/Uninstall-FramePlayerX.desktop"><img src="../assets/uninstall-button.svg" alt="Uninstall in Desktop Mode" width="240" /></a>
+   <a href="https://github.com/frankyfife/frameplayerx_ff/releases/latest/download/Uninstall-FramePlayerX.desktop"><img src="../assets/uninstall-button.svg" alt="Uninstall in Desktop Mode" width="240" /></a>
 
 2. Open `Uninstall-FramePlayerX.desktop` from your Downloads folder, and
    confirm that you trust it.
@@ -219,7 +216,7 @@ Or paste this into Konsole. With `--remove --purge` at the end instead, it
 deletes your settings and watch history without asking:
 
 ```
-curl -fsSL https://frameplayerx.org.uk/install.sh | bash -s -- --remove
+curl -fsSL https://raw.githubusercontent.com/frankyfife/frameplayerx_ff/main/tools/frame-desktop-install/install.sh | bash -s -- --remove
 ```
 
 ### Uninstall from a PC
@@ -243,7 +240,7 @@ and remove FramePlayerX from the Steam library.
 
 - **On Windows:** remove FramePlayerX under **Settings › Apps › Installed apps**.
 - **On Linux:** run
-  `curl -fsSL https://frameplayerx.org.uk/install.sh | bash -s -- --remove`.
+  `curl -fsSL https://raw.githubusercontent.com/frankyfife/frameplayerx_ff/main/tools/frame-desktop-install/install.sh | bash -s -- --remove`.
 - **Without having installed it:** delete the `frameplayerx` and
   `frameplayerx.old` folders where you put them.
 
@@ -1939,7 +1936,7 @@ awkward. You can help:
 ### Getting help
 
 Ask on [Discord](https://discord.gg/tDZRuZDY7d), or
-[report a problem on GitHub](https://github.com/remotesojourner/frameplayerx/issues/new?template=bug_report.md).
+[report a problem on GitHub](https://github.com/frankyfife/frameplayerx_ff/issues).
 **Settings › About** has links to both. You can also email us from
 [the website](https://frameplayerx.org.uk/#help).
 

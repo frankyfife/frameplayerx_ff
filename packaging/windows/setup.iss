@@ -17,8 +17,8 @@ AppName=FramePlayerX
 ; No AppVersion: Windows would go on listing it after an in-app update.
 AppVerName=FramePlayerX
 AppPublisher=FramePlayerX
-AppPublisherURL=https://frameplayerx.org.uk
-AppSupportURL=https://frameplayerx.org.uk/guide
+AppPublisherURL=https://github.com/frankyfife/frameplayerx_ff
+AppSupportURL=https://github.com/frankyfife/frameplayerx_ff/blob/main/docs/USER-GUIDE.md
 VersionInfoVersion={#Version}
 DefaultDirName={autopf}\FramePlayerX
 PrivilegesRequired=lowest

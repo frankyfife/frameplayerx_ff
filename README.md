@@ -4,11 +4,10 @@
 
 # FramePlayerX
 
-[![Stars](https://img.shields.io/github/stars/remotesojourner/frameplayerx?style=for-the-badge&label=stars&color=D6A102)](https://github.com/remotesojourner/frameplayerx/stargazers)
-[![Downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fframeplayerx.org.uk%2Fupdates%2Fdownloads-badge&style=for-the-badge&cacheSeconds=1800)](https://github.com/remotesojourner/frameplayerx/releases)
-[![Latest Release](https://img.shields.io/github/v/release/remotesojourner/frameplayerx?sort=semver&style=for-the-badge&label=release&color=5DA3A6)](https://github.com/remotesojourner/frameplayerx/releases/latest)
-[![Latest Beta](https://img.shields.io/github/v/release/remotesojourner/frameplayerx?include_prereleases&sort=date&style=for-the-badge&label=beta&color=8B6BB7)](https://github.com/remotesojourner/frameplayerx/releases)
-[![Build](https://img.shields.io/github/actions/workflow/status/remotesojourner/frameplayerx/ci.yml?branch=main&event=push&style=for-the-badge&label=build)](https://github.com/remotesojourner/frameplayerx/actions/workflows/ci.yml)
+[![Stars](https://img.shields.io/github/stars/frankyfife/frameplayerx_ff?style=for-the-badge&label=stars&color=D6A102)](https://github.com/frankyfife/frameplayerx_ff/stargazers)
+[![Latest Release](https://img.shields.io/github/v/release/frankyfife/frameplayerx_ff?sort=semver&style=for-the-badge&label=release&color=5DA3A6)](https://github.com/frankyfife/frameplayerx_ff/releases/latest)
+[![Latest Beta](https://img.shields.io/github/v/release/frankyfife/frameplayerx_ff?include_prereleases&sort=date&style=for-the-badge&label=beta&color=8B6BB7)](https://github.com/frankyfife/frameplayerx_ff/releases)
+[![Build](https://img.shields.io/github/actions/workflow/status/frankyfife/frameplayerx_ff/ci.yml?branch=main&event=push&style=for-the-badge&label=build)](https://github.com/frankyfife/frameplayerx_ff/actions/workflows/ci.yml)
 
 [![GitHub Sponsors](https://img.shields.io/badge/sponsor-30363D?style=for-the-badge&logo=GitHub-Sponsors&logoColor=EA4AAA)](https://github.com/sponsors/remotesojourner)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-F16061?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/remotesojourner)
@@ -19,6 +18,8 @@ A VR video player for the Valve Steam Frame. It plays flat, 180°, 360° and fis
 <a href="https://discord.gg/tDZRuZDY7d"><img src="assets/discord-button.svg" alt="Discord: join the server" width="220" /></a>
 
 </div>
+
+> **This is a fork** of [remotesojourner/frameplayerx](https://github.com/remotesojourner/frameplayerx) that adds OneDrive as a source. Its releases, in-app updates and install links are this repository's own, signed with its own key; the original's are not affected. It sends no crash reports or diagnostics.
 
 ---
 
@@ -57,8 +58,7 @@ Every feature, in more detail, is on the website's [Features page](https://frame
 ## Quick Start
 
 <p align="center">
-  <a href="https://github.com/remotesojourner/frameplayerx/releases/latest/download/Install-FramePlayerX.desktop"><img src="assets/install-button.svg" alt="Install in Desktop Mode" width="240" /></a>
-  <a href="https://frameplayerx.org.uk/frame-control"><img src="assets/frame-control-button.svg" alt="Install with Frame Control" width="240" /></a>
+  <a href="https://github.com/frankyfife/frameplayerx_ff/releases/latest/download/Install-FramePlayerX.desktop"><img src="assets/install-button.svg" alt="Install in Desktop Mode" width="240" /></a>
 </p>
 
 1. **Install FramePlayerX** with one of the buttons above, or from a terminal:
@@ -66,19 +66,19 @@ Every feature, in more detail, is on the website's [Features page](https://frame
    - **Desktop Mode, on the headset**: open this page in the headset's browser, press **Desktop Mode** to download the installer, then open `Install-FramePlayerX.desktop` from your Downloads folder and confirm that you trust it. Or open Konsole and paste this instead:
 
      ```bash
-     curl -fsSL https://frameplayerx.org.uk/install.sh | bash
+     curl -fsSL https://raw.githubusercontent.com/frankyfife/frameplayerx_ff/main/tools/frame-desktop-install/install.sh | bash
      ```
 
-   - **Frame Control, from a PC**: turn on Developer Mode (Steam Settings › System › Developer Mode), pair the headset once with [Frame Control](https://github.com/saphid/frame-control), then press its button in your PC's browser.
+   - **Frame Control, from a PC**: turn on Developer Mode (Steam Settings › System › Developer Mode), pair the headset once with [Frame Control](https://github.com/saphid/frame-control), then paste the `frame-control://` link from the [user guide](docs/USER-GUIDE.md#with-frame-control) into your PC's browser.
 
-   - **`frameplayerx-install`, from a PC's terminal**: turn on Developer Mode, and download `frameplayerx-install` for your PC from the [latest release](https://github.com/remotesojourner/frameplayerx/releases/latest). Open Steam Settings › Developer › Pair new host on the headset, keep it showing, and run:
+   - **`frameplayerx-install`, from a PC's terminal**: turn on Developer Mode, and download `frameplayerx-install` for your PC from the [latest release](https://github.com/frankyfife/frameplayerx_ff/releases/latest). Open Steam Settings › Developer › Pair new host on the headset, keep it showing, and run:
 
      ```bash
      frameplayerx-install pair 192.168.0.68    # once, with the headset's IP address
      frameplayerx-install                      # installs the latest release
      ```
 
-   - **The PC version, on a PC with SteamVR**: on Windows, download and run [`FramePlayerX-Setup.exe`](https://github.com/remotesojourner/frameplayerx/releases/latest/download/FramePlayerX-Setup.exe). On Linux, run the `curl` command above in a terminal. See [Windows PC](docs/USER-GUIDE.md#windows-pc) and [Linux PC](docs/USER-GUIDE.md#linux-pc).
+   - **The PC version, on a PC with SteamVR**: on Windows, download and run [`FramePlayerX-Setup.exe`](https://github.com/frankyfife/frameplayerx_ff/releases/latest/download/FramePlayerX-Setup.exe). On Linux, run the `curl` command above in a terminal. See [Windows PC](docs/USER-GUIDE.md#windows-pc) and [Linux PC](docs/USER-GUIDE.md#linux-pc).
 
 2. **Start it** from the Steam library on the headset, or from the Start or app menu on a PC. The videos on the headset or PC are under **On this device**; add a folder, a network share or a media server under **Sources › Add source**.
 

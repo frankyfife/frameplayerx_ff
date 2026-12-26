@@ -1584,10 +1584,10 @@ fn about_text(text: &str) -> &str {
 
 /// The project's pages, as About lists them.
 const WEBSITE: &str = "frameplayerx.org.uk";
-const GUIDE: &str = "frameplayerx.org.uk/guide";
+const GUIDE: &str = "github.com/frankyfife/frameplayerx_ff/blob/main/docs/USER-GUIDE.md";
 const DISCORD: &str = "discord.gg/tDZRuZDY7d";
-const GITHUB: &str = "github.com/remotesojourner/frameplayerx";
-const ISSUES: &str = "github.com/remotesojourner/frameplayerx/issues/new/choose";
+const GITHUB: &str = "github.com/frankyfife/frameplayerx_ff";
+const ISSUES: &str = "github.com/frankyfife/frameplayerx_ff/issues";
 const SPONSOR: &str = "github.com/sponsors/remotesojourner";
 
 fn about(ui: &mut egui::Ui, v: &mut View) {
